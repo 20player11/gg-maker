@@ -43,9 +43,9 @@
     });
 
     fileInput.addEventListener('change', () => {
-      if (fileInput.files.length > 0) {
-        handleFile(fileInput.files[0]);
-      }
+      const [file] = fileInput.files;
+      fileInput.value = "";
+      if (file) handleFile(file);
     });
 
     function handleFile(file) {
